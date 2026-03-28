@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beckon Recruiting — Executive Search Pipeline</title>
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3050;
+    --navy-card: #162035;
+    --gold: #C9A84C;
+    --gold-light: #e0c070;
+    --gold-dim: #8a6e2a;
+    --white: #f0f4ff;
+    --muted: #7a8fa6;
+    --red: #e05252;
+    --amber: #e0a030;
+    --green: #3cba6e;
+    --border: rgba(201,168,76,0.18);
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy-mid);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--white); font-weight: 300; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.25); }
+  .btn-danger {
+    background: transparent;
+    color: var(--red);
+    border: 1px solid rgba(224,82,82,0.3);
+  }
+  .btn-danger:hover { background: rgba(224,82,82,0.1); }
+  .btn-sm { padding: 5px 11px; font-size: 12px; }
+
+  /* ── METRICS STRIP ── */
+  .metrics-strip {
+    background: var(--navy-mid);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+  }
+  .metric-item {
+    padding: 14px 24px;
+    border-right: 1px solid var(--border);
+    min-width: 180px;
+  }
+  .metric-item:last-child { border-right: none; }
+  .metric-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .metric-value.white { color: var(--white); }
+  .metric-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main-wrap {
+    display: flex;
+    height: calc(100vh - 60px - 52px);
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--navy-mid);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0 4px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .search-card:hover { border-color: var(--gold-dim); }
+  .search-card.active { border-color: var(--gold); background: var(--navy-light); }
+  .search-card-name {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 13px;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+  .search-card-inst {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .search-card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tag-active { background: rgba(60,186,110,0.15); color: var(--green); }
+  .tag-hold { background: rgba(224,160,48,0.15); color: var(--amber); }
+  .tag-filled { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .tag-fee { background: rgba(255,255,255,0.05); color: var(--muted); }
+  .search-card-days {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .search-card-days strong { color: var(--white); }
+
+  /* ── KANBAN ── */
+  .kanban-wrap {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .kanban-col {
+    width: 210px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 60px - 52px - 32px);
+  }
+  .col-header {
+    padding: 10px 12px;
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .col-header.placed { color: var(--gold); border-color: var(--gold-dim); }
+  .col-count {
+    background: var(--navy-light);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .col-body {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(10,22,40,0.5);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 8px;
+    min-height: 80px;
+    transition: background 0.1s;
+  }
+  .col-body.drag-over {
+    background: rgba(201,168,76,0.07);
+    border-color: var(--gold-dim);
+  }
+
+  /* ── CANDIDATE CARDS ── */
+  .cand-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 11px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .cand-card:hover { border-color: var(--gold-dim); transform: translateY(-1px); box-shadow: 0 3px 12px rgba(0,0,0,0.3); }
+  .cand-card.dragging { opacity: 0.5; }
+  .cand-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .cand-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .heat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .heat-hot { background: var(--red); box-shadow: 0 0 6px rgba(224,82,82,0.6); }
+  .heat-warm { background: var(--amber); }
+  .heat-cold { background: var(--muted); }
+  .cand-title {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .cand-search {
+    font-size: 11px;
+    color: var(--gold-dim);
+    font-weight: 600;
+  }
+  .cand-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .cand-days {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .cand-days.warn { color: var(--amber); }
+  .cand-days.urgent { color: var(--red); }
+
+  /* ── MODALS ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 520px;
+    max-width: 95vw;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.1s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-body { padding: 20px 24px; }
+  .modal-footer {
+    padding: 14px 24px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 16px; }
+  .form-row { display: flex; gap: 14px; }
+  .form-row .form-group { flex: 1; }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 7px;
+    color: var(--white);
+    padding: 9px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold-dim);
+  }
+  select option { background: var(--navy-mid); }
+  textarea { resize: vertical; min-height: 72px; }
+  .input-prefix-wrap { position: relative; }
+  .input-prefix {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .input-prefix-wrap input { padding-left: 22px; }
+  .form-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
+  /* ── CONFIRM DIALOG ── */
+  .confirm-modal { width: 380px; }
+  .confirm-body { padding: 24px; text-align: center; }
+  .confirm-icon { font-size: 36px; margin-bottom: 12px; }
+  .confirm-msg { font-size: 15px; color: var(--white); margin-bottom: 6px; }
+  .confirm-sub { font-size: 13px; color: var(--muted); }
+  .confirm-footer { padding: 0 24px 20px; display: flex; gap: 10px; justify-content: center; }
+
+  /* ── SCROLLBARS ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .empty-state .icon { font-size: 28px; margin-bottom: 8px; opacity: 0.4; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy-mid);
+    border: 1px solid var(--gold-dim);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--white);
+    z-index: 999;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.2s;
+    pointer-events: none;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── PRINT ── */
+  @media print {
+    .sidebar, .kanban-wrap, header, .metrics-strip, .modal-overlay, .toast { display: none !important; }
+    .print-section { display: block !important; }
+    body { background: white; color: black; }
+  }
+  .print-section { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Beckon <span>| Executive Search Pipeline</span></div>
+  <div class="header-actions">
+    <button class="btn btn-outline btn-sm" onclick="exportClipboard()">📋 Copy Summary</button>
+    <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+    <button class="btn btn-gold btn-sm" onclick="openAddCandidateModal()">+ Add Candidate</button>
+    <button class="btn btn-outline btn-sm" onclick="openAddSearchModal()">+ New Search</button>
+    <button class="btn btn-ghost btn-sm" onclick="openSettings()">⚙️</button>
+  </div>
+</header>
+
+<!-- METRICS -->
+<div class="metrics-strip" id="metricsStrip"></div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <div class="sidebar">
+    <div class="sidebar-title">
+      <span>Active Searches</span>
+    </div>
+    <div id="searchList"></div>
+  </div>
+  <div class="kanban-wrap" id="kanbanWrap"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ── MODAL: ADD/EDIT SEARCH ── -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="searchModalTitle">New Executive Search</div>
+      <button class="modal-close" onclick="closeModal('searchModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Search Title</label>
+        <input type="text" id="sName" placeholder="e.g. VP of Academic Affairs">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Institution (Client)</label>
+          <input type="text" id="sInst" placeholder="College or University name">
+        </div>
+        <div class="form-group">
+          <label>Role Level</label>
+          <select id="sLevel">
+            <option value="VP">VP / Vice President</option>
+            <option value="Dean">Dean</option>
+            <option value="Director">Director</option>
+            <option value="President">President</option>
+            <option value="CFO">CFO</option>
+            <option value="COO">COO</option>
+            <option value="CAO">CAO</option>
+            <option value="CHRO">CHRO</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Target Start Date</label>
+          <input type="date" id="sStartDate">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="sStatus">
+            <option value="Active">Active</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Filled">Filled</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-divider"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Retainer Received</label>
+          <select id="sRetainerYN">
+            <option value="No">No — Pending</option>
+            <option value="Yes">Yes — Collected</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Retainer Amount</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="sRetainerAmt" placeholder="0" min="0">
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Placement Fee Target</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="sPlacementFee" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Date Opened</label>
+          <input type="date" id="sDateOpened">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="sNotes" placeholder="Client contact, search parameters, special requirements…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" id="searchDeleteBtn" onclick="deleteSearch()" style="margin-right:auto;display:none">Delete Search</button>
+      <button class="btn btn-ghost" onclick="closeModal('searchModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveSearch()">Save Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: ADD/EDIT CANDIDATE ── -->
+<div class="modal-overlay" id="candModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="candModalTitle">Add Candidate</div>
+      <button class="modal-close" onclick="closeModal('candModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cName" placeholder="First Last">
+        </div>
+        <div class="form-group">
+          <label>Stage</label>
+          <select id="cStage">
+            <option value="Sourced">Sourced</option>
+            <option value="Screened">Screened</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Interviews">Interviews</option>
+            <option value="Finalist">Finalist</option>
+            <option value="Placed">Placed</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Current Title</label>
+        <input type="text" id="cTitle" placeholder="e.g. Associate Dean of Curriculum">
+      </div>
+      <div class="form-group">
+        <label>Current Institution</label>
+        <input type="text" id="cInst" placeholder="Current employer">
+      </div>
+      <div class="form-group">
+        <label>Target Search</label>
+        <select id="cSearchId"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Heat / Activity</label>
+          <select id="cHeat">
+            <option value="hot">🔴 Hot — Active, responding</option>
+            <option value="warm">🟡 Warm — In process</option>
+            <option value="cold">⚫ Cold — Low activity</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date Added to Pipeline</label>
+          <input type="date" id="cDateAdded">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="cNotes" placeholder="Interview performance, concerns, next steps, salary requirements…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" id="candDeleteBtn" onclick="deleteCandidate()" style="margin-right:auto;display:none">Remove</button>
+      <button class="btn btn-ghost" onclick="closeModal('candModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveCandidate()">Save Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: SETTINGS ── -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal" style="width:380px">
+    <div class="modal-header">
+      <div class="modal-title">Settings</div>
+      <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:18px;">All pipeline data is stored locally in your browser.</p>
+      <button class="btn btn-danger" style="width:100%" onclick="promptClearData()">🗑️ Clear All Data & Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONFIRM DIALOG ── -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="confirm-body">
+      <div class="confirm-icon">⚠️</div>
+      <div class="confirm-msg" id="confirmMsg">Are you sure?</div>
+      <div class="confirm-sub" id="confirmSub"></div>
+    </div>
+    <div class="confirm-footer">
+      <button class="btn btn-ghost" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA LAYER
+// ──────────────────────────────────────────────
+
+const STORAGE_KEY = 'beckon_pipeline';
+
+function today() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function daysSince(dateStr) {
+  if (!dateStr) return 0;
+  const d = new Date(dateStr);
+  const now = new Date();
+  return Math.floor((now - d) / 86400000);
+}
+
+function fmtMoney(n) {
+  n = Number(n) || 0;
+  if (n >= 1000) return '$' + (n / 1000).toFixed(0) + 'K';
+  return '$' + n.toLocaleString();
+}
+
+function defaultData() {
+  const d1 = '2026-02-10';
+  const d2 = '2026-03-01';
+  const d3 = '2026-03-15';
+  const searches = [
+    { id: 's1', name: 'VP of Academic Affairs', inst: 'Ridgemont College', level: 'VP', status: 'Active', retainerYN: 'Yes', retainerAmt: 15000, placementFee: 38000, dateOpened: d1, startDate: '2026-07-01', notes: 'Provost-track candidate preferred. SACSCOC institution. Contact: Dr. Elaine Marsh (Provost).' },
+    { id: 's2', name: 'Dean of Allied Health', inst: 'Southshore Community College', level: 'Dean', status: 'Active', retainerYN: 'No', retainerAmt: 0, placementFee: 32000, dateOpened: d2, startDate: '2026-08-01', notes: 'Must have ABHES or CAAHEP program oversight experience. Clinical background strongly preferred.' },
+    { id: 's3', name: 'Director of Admissions', inst: 'Hargrove University', level: 'Director', status: 'Active', retainerYN: 'Yes', retainerAmt: 8000, placementFee: 22000, dateOpened: d3, startDate: '2026-05-15', notes: 'Fast timeline. President wants someone in seat by June 1. Slate of 3 finalists needed by April 10.' },
+  ];
+  const candidates = [
+    { id: 'c1', name: 'Marcus Okonkwo', title: 'Associate VP Academic Affairs', inst: 'Greenfield University', searchId: 's1', stage: 'Finalist', heat: 'hot', dateAdded: '2026-03-01', notes: 'Strong SACSCOC experience. Interview loop complete. Offer discussion pending.' },
+    { id: 'c2', name: 'Dr. Patricia Villanueva', title: 'Dean of Liberal Arts', inst: 'Mesa Heights College', searchId: 's1', stage: 'Interviews', heat: 'warm', dateAdded: '2026-02-20', notes: '2nd round scheduled for April 2. Strong candidate but salary ask is at top of range.' },
+    { id: 'c3', name: 'James Whitfield', title: 'Chair, Allied Health Sciences', inst: 'Lakeview CTC', searchId: 's2', stage: 'Screened', heat: 'warm', dateAdded: '2026-03-10', notes: 'Solid clinical program background. CAAHEP-accredited programs. Moving to submission stage.' },
+    { id: 'c4', name: 'Dr. Yolanda Reeves', title: 'Program Director, Radiologic Tech', inst: 'Desert Sun College', searchId: 's2', stage: 'Sourced', heat: 'cold', dateAdded: '2026-03-18', notes: 'Passive candidate — reached out via LinkedIn. No response yet.' },
+    { id: 'c5', name: 'Kevin Brennan', title: 'Associate Director of Admissions', inst: 'Hargrove University', searchId: 's3', stage: 'Finalist', heat: 'hot', dateAdded: '2026-03-16', notes: 'Internal candidate promoted to finalist by committee. Strong enrollment data. Internal preference risk.' },
+    { id: 'c6', name: 'Simone Trudeau', title: 'Director of Enrollment Services', inst: 'Northbrook University', searchId: 's3', stage: 'Submitted', heat: 'warm', dateAdded: '2026-03-17', notes: 'Profile submitted March 17. Awaiting committee review. Strong metrics background.' },
+    { id: 'c7', name: 'David Ahn', title: 'VP Enrollment Management', inst: 'Former — Pacific Rim University', searchId: 's1', stage: 'Screened', heat: 'hot', dateAdded: '2026-02-18', notes: 'Excellent higher ed pedigree. Left PacRim amicably after restructure. Very interested in the role.' },
+  ];
+  return { searches, candidates };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const d = defaultData();
+  saveData(d);
+  return d;
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let db = loadData();
+
+// ──────────────────────────────────────────────
+// RENDER
+// ──────────────────────────────────────────────
+
+const STAGES = ['Sourced', 'Screened', 'Submitted', 'Interviews', 'Finalist', 'Placed'];
+
+function render() {
+  renderMetrics();
+  renderSearchList();
+  renderKanban();
+}
+
+function renderMetrics() {
+  const searches = db.searches;
+  const cands = db.candidates;
+
+  const retainerTotal = searches
+    .filter(s => s.retainerYN === 'Yes')
+    .reduce((sum, s) => sum + (Number(s.retainerAmt) || 0), 0);
+
+  const pipelineValue = searches
+    .filter(s => s.status === 'Active')
+    .reduce((sum, s) => sum + (Number(s.placementFee) || 0), 0);
+
+  const placementsYTD = cands.filter(c => c.stage === 'Placed').length;
+
+  const avgFee = searches.length
+    ? searches.reduce((sum, s) => sum + (Number(s.placementFee) || 0), 0) / searches.length
+    : 0;
+  const estRevenue = placementsYTD * avgFee;
+
+  const activeSearches = searches.filter(s => s.status === 'Active').length;
+
+  document.getElementById('metricsStrip').innerHTML = `
+    <div class="metric-item">
+      <div class="metric-label">Active Searches</div>
+      <div class="metric-value white">${activeSearches}</div>
+      <div class="metric-sub">${searches.length} total</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Retainers Collected</div>
+      <div class="metric-value">${fmtMoney(retainerTotal)}</div>
+      <div class="metric-sub">${searches.filter(s => s.retainerYN === 'Yes').length} of ${searches.length} searches</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Pipeline Value</div>
+      <div class="metric-value">${fmtMoney(pipelineValue)}</div>
+      <div class="metric-sub">Active searches only</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Placements YTD</div>
+      <div class="metric-value white">${placementsYTD}</div>
+      <div class="metric-sub">Est. ${fmtMoney(estRevenue)} revenue</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-label">Total Candidates</div>
+      <div class="metric-value white">${cands.length}</div>
+      <div class="metric-sub">${cands.filter(c => c.heat === 'hot').length} hot, ${cands.filter(c => c.heat === 'warm').length} warm</div>
+    </div>
+  `;
+}
+
+function renderSearchList() {
+  const el = document.getElementById('searchList');
+  if (!db.searches.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">🔍</div><div>No searches yet</div></div>';
+    return;
+  }
+  el.innerHTML = db.searches.map(s => {
+    const cands = db.candidates.filter(c => c.searchId === s.id);
+    const days = daysSince(s.dateOpened);
+    const statusClass = s.status === 'Active' ? 'tag-active' : s.status === 'On Hold' ? 'tag-hold' : 'tag-filled';
+    return `
+      <div class="search-card" onclick="openEditSearchModal('${s.id}')">
+        <div class="search-card-name">${s.name}</div>
+        <div class="search-card-inst">${s.inst}</div>
+        <div class="search-card-meta">
+          <span class="tag ${statusClass}">${s.status}</span>
+          <span class="tag tag-fee">${s.level}</span>
+          ${s.retainerYN === 'Yes' ? `<span class="tag tag-active">Retained</span>` : `<span class="tag tag-hold">Pending Retainer</span>`}
+        </div>
+        <div class="search-card-days" style="margin-top:7px">
+          <strong>${cands.length}</strong> candidates &nbsp;·&nbsp; Open <strong>${days}d</strong>
+        </div>
+        <div class="search-card-days" style="margin-top:2px">Fee target: <strong style="color:var(--gold)">${fmtMoney(s.placementFee)}</strong></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderKanban() {
+  const wrap = document.getElementById('kanbanWrap');
+  wrap.innerHTML = STAGES.map(stage => {
+    const cands = db.candidates.filter(c => c.stage === stage);
+    const isPlaced = stage === 'Placed';
+    return `
+      <div class="kanban-col">
+        <div class="col-header ${isPlaced ? 'placed' : ''}">
+          ${stage}
+          <span class="col-count">${cands.length}</span>
+        </div>
+        <div class="col-body"
+          ondragover="onDragOver(event,'${stage}')"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDrop(event,'${stage}')"
+          data-stage="${stage}">
+          ${cands.length === 0
+            ? `<div class="empty-state"><div class="icon">—</div></div>`
+            : cands.map(c => renderCandCard(c)).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCandCard(c) {
+  const search = db.searches.find(s => s.id === c.searchId);
+  const days = daysSince(c.dateAdded);
+  const daysClass = days > 30 ? 'urgent' : days > 14 ? 'warn' : '';
+  const heatClass = `heat-${c.heat}`;
+  return `
+    <div class="cand-card"
+      draggable="true"
+      ondragstart="onDragStart(event,'${c.id}')"
+      ondragend="onDragEnd(event)"
+      onclick="openEditCandModal('${c.id}')">
+      <div class="cand-card-top">
+        <div class="cand-name">${c.name}</div>
+        <div class="heat-dot ${heatClass}" title="${c.heat}"></div>
+      </div>
+      <div class="cand-title">${c.title || ''}</div>
+      <div class="cand-title" style="color:var(--muted);font-size:10px">${c.inst || ''}</div>
+      ${search ? `<div class="cand-search">${search.name.length > 28 ? search.name.slice(0,26)+'…' : search.name}</div>` : ''}
+      <div class="cand-footer">
+        <div class="cand-days ${daysClass}">${days}d in stage</div>
+        ${c.notes ? `<div style="font-size:10px;color:var(--muted)">📝</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ──────────────────────────────────────────────
+// DRAG AND DROP
+// ──────────────────────────────────────────────
+
+let draggingId = null;
+
+function onDragStart(e, id) {
+  draggingId = id;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function onDragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.col-body').forEach(el => el.classList.remove('drag-over'));
+}
+
+function onDragOver(e, stage) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  e.currentTarget.classList.add('drag-over');
+}
+
+function onDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+function onDrop(e, stage) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!draggingId) return;
+  const cand = db.candidates.find(c => c.id === draggingId);
+  if (cand && cand.stage !== stage) {
+    cand.stage = stage;
+    cand.dateAdded = today(); // reset timer on stage move
+    saveData(db);
+    render();
+    toast(`${cand.name} moved to ${stage}`);
+  }
+  draggingId = null;
+}
+
+// ──────────────────────────────────────────────
+// MODALS
+// ──────────────────────────────────────────────
+
+let editingSearchId = null;
+let editingCandId = null;
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// ── SEARCH MODAL ──
+
+function openAddSearchModal() {
+  editingSearchId = null;
+  document.getElementById('searchModalTitle').textContent = 'New Executive Search';
+  document.getElementById('searchDeleteBtn').style.display = 'none';
+  document.getElementById('sName').value = '';
+  document.getElementById('sInst').value = '';
+  document.getElementById('sLevel').value = 'VP';
+  document.getElementById('sStatus').value = 'Active';
+  document.getElementById('sRetainerYN').value = 'No';
+  document.getElementById('sRetainerAmt').value = '';
+  document.getElementById('sPlacementFee').value = '';
+  document.getElementById('sDateOpened').value = today();
+  document.getElementById('sStartDate').value = '';
+  document.getElementById('sNotes').value = '';
+  openModal('searchModal');
+}
+
+function openEditSearchModal(id) {
+  const s = db.searches.find(s => s.id === id);
+  if (!s) return;
+  editingSearchId = id;
+  document.getElementById('searchModalTitle').textContent = 'Edit Search';
+  document.getElementById('searchDeleteBtn').style.display = 'inline-block';
+  document.getElementById('sName').value = s.name;
+  document.getElementById('sInst').value = s.inst;
+  document.getElementById('sLevel').value = s.level;
+  document.getElementById('sStatus').value = s.status;
+  document.getElementById('sRetainerYN').value = s.retainerYN;
+  document.getElementById('sRetainerAmt').value = s.retainerAmt || '';
+  document.getElementById('sPlacementFee').value = s.placementFee || '';
+  document.getElementById('sDateOpened').value = s.dateOpened || '';
+  document.getElementById('sStartDate').value = s.startDate || '';
+  document.getElementById('sNotes').value = s.notes || '';
+  openModal('searchModal');
+}
+
+function saveSearch() {
+  const name = document.getElementById('sName').value.trim();
+  const inst = document.getElementById('sInst').value.trim();
+  if (!name || !inst) { toast('Search title and institution are required.'); return; }
+
+  if (editingSearchId) {
+    const s = db.searches.find(s => s.id === editingSearchId);
+    Object.assign(s, {
+      name, inst,
+      level: document.getElementById('sLevel').value,
+      status: document.getElementById('sStatus').value,
+      retainerYN: document.getElementById('sRetainerYN').value,
+      retainerAmt: Number(document.getElementById('sRetainerAmt').value) || 0,
+      placementFee: Number(document.getElementById('sPlacementFee').value) || 0,
+      dateOpened: document.getElementById('sDateOpened').value,
+      startDate: document.getElementById('sStartDate').value,
+      notes: document.getElementById('sNotes').value.trim(),
+    });
+  } else {
+    db.searches.push({
+      id: uid(), name, inst,
+      level: document.getElementById('sLevel').value,
+      status: document.getElementById('sStatus').value,
+      retainerYN: document.getElementById('sRetainerYN').value,
+      retainerAmt: Number(document.getElementById('sRetainerAmt').value) || 0,
+      placementFee: Number(document.getElementById('sPlacementFee').value) || 0,
+      dateOpened: document.getElementById('sDateOpened').value || today(),
+      startDate: document.getElementById('sStartDate').value,
+      notes: document.getElementById('sNotes').value.trim(),
+    });
+  }
+  saveData(db);
+  closeModal('searchModal');
+  render();
+  toast(editingSearchId ? 'Search updated.' : 'New search added.');
+}
+
+function deleteSearch() {
+  if (!editingSearchId) return;
+  const s = db.searches.find(s => s.id === editingSearchId);
+  confirm2(
+    `Delete "${s.name}"?`,
+    'All candidates linked to this search will also be removed.',
+    () => {
+      db.searches = db.searches.filter(s => s.id !== editingSearchId);
+      db.candidates = db.candidates.filter(c => c.searchId !== editingSearchId);
+      saveData(db);
+      closeModal('searchModal');
+      render();
+      toast('Search deleted.');
+    }
+  );
+}
+
+// ── CANDIDATE MODAL ──
+
+function populateSearchDropdown(selectedId) {
+  const sel = document.getElementById('cSearchId');
+  sel.innerHTML = db.searches.map(s =>
+    `<option value="${s.id}" ${s.id === selectedId ? 'selected' : ''}>${s.name} — ${s.inst}</option>`
+  ).join('');
+}
+
+function openAddCandidateModal(searchId) {
+  editingCandId = null;
+  document.getElementById('candModalTitle').textContent = 'Add Candidate';
+  document.getElementById('candDeleteBtn').style.display = 'none';
+  document.getElementById('cName').value = '';
+  document.getElementById('cTitle').value = '';
+  document.getElementById('cInst').value = '';
+  document.getElementById('cStage').value = 'Sourced';
+  document.getElementById('cHeat').value = 'warm';
+  document.getElementById('cDateAdded').value = today();
+  document.getElementById('cNotes').value = '';
+  populateSearchDropdown(searchId || (db.searches[0] && db.searches[0].id) || '');
+  openModal('candModal');
+}
+
+function openEditCandModal(id) {
+  const c = db.candidates.find(c => c.id === id);
+  if (!c) return;
+  editingCandId = id;
+  document.getElementById('candModalTitle').textContent = 'Edit Candidate';
+  document.getElementById('candDeleteBtn').style.display = 'inline-block';
+  document.getElementById('cName').value = c.name;
+  document.getElementById('cTitle').value = c.title || '';
+  document.getElementById('cInst').value = c.inst || '';
+  document.getElementById('cStage').value = c.stage;
+  document.getElementById('cHeat').value = c.heat || 'warm';
+  document.getElementById('cDateAdded').value = c.dateAdded || today();
+  document.getElementById('cNotes').value = c.notes || '';
+  populateSearchDropdown(c.searchId);
+  openModal('candModal');
+}
+
+function saveCandidate() {
+  const name = document.getElementById('cName').value.trim();
+  if (!name) { toast('Candidate name is required.'); return; }
+
+  const data = {
+    name,
+    title: document.getElementById('cTitle').value.trim(),
+    inst: document.getElementById('cInst').value.trim(),
+    searchId: document.getElementById('cSearchId').value,
+    stage: document.getElementById('cStage').value,
+    heat: document.getElementById('cHeat').value,
+    dateAdded: document.getElementById('cDateAdded').value || today(),
+    notes: document.getElementById('cNotes').value.trim(),
+  };
+
+  if (editingCandId) {
+    const c = db.candidates.find(c => c.id === editingCandId);
+    Object.assign(c, data);
+  } else {
+    db.candidates.push({ id: uid(), ...data });
+  }
+  saveData(db);
+  closeModal('candModal');
+  render();
+  toast(editingCandId ? 'Candidate updated.' : `${name} added to pipeline.`);
+}
+
+function deleteCandidate() {
+  if (!editingCandId) return;
+  const c = db.candidates.find(c => c.id === editingCandId);
+  confirm2(`Remove ${c.name} from pipeline?`, 'This cannot be undone.', () => {
+    db.candidates = db.candidates.filter(c => c.id !== editingCandId);
+    saveData(db);
+    closeModal('candModal');
+    render();
+    toast('Candidate removed.');
+  });
+}
+
+// ── SETTINGS ──
+function openSettings() { openModal('settingsModal'); }
+
+function promptClearData() {
+  confirm2(
+    'Clear all pipeline data?',
+    'This will permanently delete all searches and candidates.',
+    () => {
+      localStorage.removeItem(STORAGE_KEY);
+      db = loadData();
+      closeModal('settingsModal');
+      render();
+      toast('Pipeline reset to demo data.');
+    }
+  );
+}
+
+// ── CONFIRM DIALOG ──
+let _confirmCb = null;
+function confirm2(msg, sub, cb) {
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmSub').textContent = sub || '';
+  _confirmCb = cb;
+  openModal('confirmModal');
+}
+document.getElementById('confirmOkBtn').onclick = function() {
+  closeModal('confirmModal');
+  if (_confirmCb) { _confirmCb(); _confirmCb = null; }
+};
+
+// ──────────────────────────────────────────────
+// EXPORT
+// ──────────────────────────────────────────────
+
+function exportClipboard() {
+  const lines = ['BECKON RECRUITING — EXECUTIVE SEARCH PIPELINE SUMMARY', `Generated: ${new Date().toLocaleDateString()}`, ''];
+  db.searches.forEach(s => {
+    const cands = db.candidates.filter(c => c.searchId === s.id);
+    lines.push(`── ${s.name} | ${s.inst} ──`);
+    lines.push(`   Status: ${s.status}  |  Fee: ${fmtMoney(s.placementFee)}  |  Retainer: ${s.retainerYN === 'Yes' ? fmtMoney(s.retainerAmt) + ' collected' : 'Pending'}  |  Open ${daysSince(s.dateOpened)}d`);
+    STAGES.forEach(stage => {
+      const sc = cands.filter(c => c.stage === stage);
+      if (sc.length) {
+        lines.push(`   ${stage}: ${sc.map(c => c.name).join(', ')}`);
+      }
+    });
+    lines.push('');
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(() => toast('Summary copied to clipboard!')).catch(() => toast('Clipboard copy failed.'));
+}
+
+// ──────────────────────────────────────────────
+// TOAST
+// ──────────────────────────────────────────────
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+
+render();
+</script>
+</body>
+</html>
